@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#262642">
+<title>Für Wawa</title>
+<style>
+  :root { font-family: Georgia, "Times New Roman", serif; color: #30261f; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    min-height: 100vh; padding: 16px;
+    display: grid; place-items: center;
+    background: radial-gradient(ellipse at 50% 20%, #55527f, #1d1d35 75%);
+    overflow-x: hidden;
+  }
+  .stars { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+  .stars span { position: absolute; color: #fff4d5; opacity: .6; animation: twinkle 3s ease-in-out infinite alternate; }
+  @keyframes twinkle { from { opacity: .2; transform: scale(.8); } to { opacity: .9; transform: scale(1.15); } }
+
+  .scene { position: relative; z-index: 1; width: min(100%, 34rem); display: none; text-align: center; animation: rise .7s ease both; }
+  .scene.active { display: block; }
+  @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+  h1 { color: #fff4d5; font-weight: 400; font-size: clamp(2.4rem, 10vw, 4.2rem); letter-spacing: -.04em; margin: 0 0 .4rem; line-height: 1.05; }
+  h1 em { color: #ffb3b8; }
+  .sub { color: #e6dcf5; font-size: 1.1rem; margin: 0 0 2rem; }
+  .hint { color: #cfc6e6; font-size: .95rem; margin-top: 1.2rem; font-style: italic; }
+
+  .btn {
+    display: inline-block; padding: .85rem 1.6rem; border: 0; border-radius: 3rem;
+    background: #913944; color: #fffaf4; font: inherit; font-size: 1.1rem; cursor: pointer;
+    box-shadow: 0 8px 24px #0005; transition: transform .15s, background .15s;
+  }
+  .btn:hover { background: #a8434f; transform: translateY(-2px); }
+  .btn:active { transform: scale(.97); }
+  .btn.gold { background: linear-gradient(135deg, #f5c25b, #e08a3c); color: #3a2410; animation: pulse 1.6s ease-in-out infinite; }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 10px #f5c25b33, 0 8px 24px #0005; } }
+
+  /* Envelope */
+  .envelope { width: 15rem; height: 10rem; margin: 0 auto 1.5rem; position: relative; cursor: pointer; animation: float 3s ease-in-out infinite; border: 0; background: none; padding: 0; }
+  .envelope .body { position: absolute; inset: 0; background: #f3e2cf; border-radius: .4rem; box-shadow: 0 14px 40px #0006; }
+  .envelope .flap { position: absolute; left: 0; right: 0; top: 0; height: 6rem; background: #e6cdb2; clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: top; transition: transform .6s; border-radius: .4rem .4rem 0 0; }
+  .envelope .seal { position: absolute; left: 50%; top: 4.6rem; width: 2.6rem; height: 2.6rem; margin-left: -1.3rem; border-radius: 50%; background: #913944; color: #fff; display: grid; place-items: center; font-size: 1.2rem; z-index: 2; }
+  .envelope.open .flap { transform: rotateX(180deg); }
+  .envelope.open .seal { opacity: 0; transition: opacity .3s; }
+  @keyframes float { 50% { transform: translateY(-8px) rotate(-1deg); } }
+
+  /* Letter */
+  .paper { background: #fffcf6; border-radius: .5rem; padding: clamp(1.4rem, 6vw, 2.6rem); text-align: left; box-shadow: 0 18px 60px #0007; font-size: clamp(1.05rem, 2.6vw, 1.2rem); line-height: 1.7; }
+  .paper p { margin: 0 0 1rem; opacity: 0; transform: translateY(8px); transition: opacity .8s, transform .8s; }
+  .paper p.show { opacity: 1; transform: none; }
+  .signoff { color: #913944; font-style: italic; }
+  .after { margin-top: 1.6rem; opacity: 0; transition: opacity .8s; pointer-events: none; }
+  .after.show { opacity: 1; pointer-events: auto; }
+
+  /* Quiz */
+  .card { background: #fffcf6; border-radius: .5rem; padding: 1.6rem; box-shadow: 0 18px 60px #0007; }
+  .card h2 { margin: 0 0 .6rem; font-weight: 400; font-size: 1.5rem; }
+  .card p { line-height: 1.55; margin: 0 0 1rem; }
+  .row { display: flex; gap: .5rem; flex-wrap: wrap; justify-content: center; }
+  input { font: inherit; font-size: 1.1rem; padding: .7rem 1rem; border: 2px solid #dbc2ad; border-radius: 3rem; width: min(100%, 14rem); text-align: center; }
+  input:focus { outline: none; border-color: #913944; }
+  .feedback { min-height: 1.5rem; margin-top: .8rem; color: #913944; }
+  .shake { animation: shake .4s; }
+  @keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+
+  /* Gift */
+  .gift { width: 11rem; height: 11rem; margin: 1rem auto 1.4rem; position: relative; cursor: pointer; border: 0; background: none; padding: 0; }
+  .gift .box { position: absolute; left: 1rem; right: 1rem; bottom: 0; height: 6.5rem; background: #913944; border-radius: .3rem; }
+  .gift .lid { position: absolute; left: .4rem; right: .4rem; top: 3.2rem; height: 1.8rem; background: #a8434f; border-radius: .3rem; transition: transform .6s cubic-bezier(.5,-0.5,.5,1.5); z-index: 2; }
+  .gift .ribbon-v { position: absolute; left: 50%; width: 1.2rem; margin-left: -.6rem; top: 3.2rem; bottom: 0; background: #f5c25b; z-index: 3; transition: transform .6s; }
+  .gift .bow { position: absolute; left: 50%; top: 1.6rem; margin-left: -2rem; font-size: 2.4rem; width: 4rem; z-index: 4; transition: transform .6s; }
+  .gift.wobble { animation: wobble .45s; }
+  @keyframes wobble { 25% { transform: rotate(-8deg) scale(1.04); } 75% { transform: rotate(8deg) scale(1.04); } }
+  .gift.open .lid, .gift.open .bow { transform: translateY(-5rem) rotate(-20deg); opacity: 0; transition: transform .7s, opacity .7s .3s; }
+  .gift.open .ribbon-v { transform: scaleY(0); transform-origin: bottom; }
+  .taps { color: #f5c25b; font-size: 1.4rem; letter-spacing: .3rem; min-height: 2rem; }
+
+  /* Song */
+  .song { background: #fffcf6; border-radius: .6rem; padding: 1.4rem; box-shadow: 0 18px 60px #0007; }
+  .song .tag { color: #913944; font-size: .9rem; letter-spacing: .1em; text-transform: uppercase; }
+  .song h2 { margin: .3rem 0 .2rem; font-weight: 400; font-size: 1.8rem; }
+  .song .artist { color: #6b5a4c; margin: 0 0 1rem; }
+  .song iframe { display: block; width: 100%; aspect-ratio: 16/9; border: 0; border-radius: .4rem; background: #000; }
+  .song .note { margin: 1rem 0 0; line-height: 1.55; }
+  .song a.yt { display: inline-block; margin-top: 1rem; color: #913944; }
+
+  .confetti { position: fixed; z-index: 10; width: .5rem; height: .75rem; border-radius: .12rem; pointer-events: none; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="stars" aria-hidden="true"></div>
+
+<!-- 1. Envelope -->
+<section class="scene active" id="s-intro">
+  <h1>Für <em>Wawa</em></h1>
+  <p class="sub">Du hast Post bekommen ✉️</p>
+  <button class="envelope" id="envelope" aria-label="Brief öffnen">
+    <span class="body"></span><span class="flap"></span><span class="seal">♥</span>
+  </button>
+  <button class="btn" id="open-letter">Brief öffnen</button>
+</section>
+
+<!-- 2. Letter -->
+<section class="scene" id="s-letter">
+  <div class="paper" id="paper">
+    <p>Liebe Wawa,</p>
+    <p>Danke, dass du mit mir Deutsch lernst. Ich freue mich jedes Mal, wenn wir wieder miteinander reden. Und selbst wenn mir auf Deutsch mal ein Wort fehlt, geht uns der Gesprächsstoff irgendwie nie aus.</p>
+    <p>Ich bin froh, dass wir uns kennengelernt haben. Deine Freundschaft bedeutet mir viel, und ich freue mich schon auf unser nächstes Gespräch.</p>
+    <p>Für alles, was vor dir liegt, wünsche ich dir von Herzen viele gute Tage. Inschallah gehen deine Wünsche für Deutschland in Erfüllung.</p>
+    <p class="signoff">Danke für deine Freundschaft, Wawa! 💛</p>
+  </div>
+  <div class="after" id="after-letter">
+    <button class="btn" id="to-quiz">Weiter →</button>
+  </div>
+</section>
+
+<!-- 3. Little riddle (key to the gift) -->
+<section class="scene" id="s-quiz">
+  <div class="card" id="quiz-card">
+    <h2>Fast geschafft! 🔑</h2>
+    <p>Dein Geschenk ist verschlossen. Löse das Rätsel:</p>
+    <p><strong>Welches deutsche Wort fängt mit „Ohr“ an und beschreibt ein Lied, das dir den ganzen Tag im Kopf bleibt?</strong></p>
+    <div class="row">
+      <input id="answer" placeholder="Ohr…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Antwort">
+      <button class="btn" id="check">Prüfen</button>
+    </div>
+    <div class="feedback" id="feedback" role="status"></div>
+  </div>
+</section>
+
+<!-- 4. Gift -->
+<section class="scene" id="s-gift">
+  <h1>Nimm dein <em>Geschenk</em></h1>
+  <p class="sub">Tippe dreimal auf das Geschenk 🎁</p>
+  <button class="gift" id="gift" aria-label="Geschenk öffnen">
+    <span class="box"></span><span class="lid"></span><span class="ribbon-v"></span><span class="bow">🎀</span>
+  </button>
+  <div class="taps" id="taps" aria-hidden="true">○ ○ ○</div>
+</section>
+
+<!-- 5. Song -->
+<section class="scene" id="s-song">
+  <div class="song">
+    <div class="tag">Ein Lied für dich</div>
+    <h2>Kun Anta</h2>
+    <p class="artist">Humood</p>
+    <div id="video"></div>
+    <p class="note">Ein Ohrwurm für dich 😉 – hör ihn dir an und denk an unsere Gespräche.</p>
+    <a class="yt" href="https://youtu.be/3Yr-9hdROsU" target="_blank" rel="noopener">Auf YouTube öffnen ↗</a>
+  </div>
+  <p class="hint">Mit Liebe gemacht für Wawa ✦</p>
+</section>
+
+<script>
+  const $ = s => document.querySelector(s);
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // stars
+  const stars = $(".stars");
+  for (let i = 0; i < 28; i++) {
+    const s = document.createElement("span");
+    s.textContent = ["✦","✧","·","✷"][i % 4];
+    s.style.left = Math.random() * 100 + "%";
+    s.style.top = Math.random() * 100 + "%";
+    s.style.fontSize = (0.6 + Math.random()) + "rem";
+    s.style.animationDelay = -Math.random() * 3 + "s";
+    stars.append(s);
+  }
+
+  function go(id) {
+    document.querySelectorAll(".scene").forEach(s => s.classList.remove("active"));
+    $(id).classList.add("active");
+    scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function confetti(el, n = 40) {
+    if (reduce) return;
+    const colors = ["#ffd078", "#fc8c8d", "#baf5cf", "#edabfa", "#aed8ff"];
+    const b = el.getBoundingClientRect();
+    for (let i = 0; i < n; i++) {
+      const p = document.createElement("span");
+      p.className = "confetti";
+      p.style.left = b.left + b.width / 2 + "px";
+      p.style.top = b.top + b.height / 2 + "px";
+      p.style.backgroundColor = colors[i % colors.length];
+      document.body.append(p);
+      const dx = (Math.random() - .5) * Math.min(520, innerWidth);
+      const up = 80 + Math.random() * 160;
+      p.animate([
+        { transform: "translate(0,0) rotate(0)" },
+        { transform: `translate(${dx * .6}px,-${up}px) rotate(240deg)`, offset: .4 },
+        { transform: `translate(${dx}px,220px) rotate(640deg)`, opacity: 0 }
+      ], { duration: 1000 + Math.random() * 700 }).onfinish = () => p.remove();
+    }
+  }
+
+  // 1 → 2
+  function openLetter() {
+    $("#envelope").classList.add("open");
+    setTimeout(() => {
+      go("#s-letter");
+      const ps = [...document.querySelectorAll("#paper p")];
+      ps.forEach((p, i) => setTimeout(() => p.classList.add("show"), reduce ? 0 : 400 + i * 1400));
+      setTimeout(() => $("#after-letter").classList.add("show"), reduce ? 0 : 400 + ps.length * 1400);
+    }, reduce ? 0 : 700);
+  }
+  $("#envelope").onclick = openLetter;
+  $("#open-letter").onclick = openLetter;
+
+  // 2 → 3
+  $("#to-quiz").onclick = () => { go("#s-quiz"); setTimeout(() => $("#answer").focus(), 400); };
+
+  // 3 → 4
+  let tries = 0;
+  function check() {
+    const v = $("#answer").value.trim().toLowerCase().replace(/\s/g, "");
+    if (v === "ohrwurm" || v === "ohrwürmer") {
+      $("#feedback").textContent = "Richtig! 🎉 Ohrwurm!";
+      confetti($("#check"), 30);
+      setTimeout(() => go("#s-gift"), 1200);
+    } else {
+      tries++;
+      const card = $("#quiz-card");
+      card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake");
+      $("#feedback").textContent = tries === 1 ? "Fast! Versuch’s nochmal 😊"
+        : tries === 2 ? "Tipp: Ein kleines Tier, das sich ins Ohr schleicht 🐛"
+        : "Es ist: Ohr + w _ _ m";
+    }
+  }
+  $("#check").onclick = check;
+  $("#answer").onkeydown = e => { if (e.key === "Enter") check(); };
+
+  // 4 → 5
+  let taps = 0;
+  const gift = $("#gift");
+  gift.onclick = () => {
+    if (taps >= 3) return;
+    taps++;
+    $("#taps").textContent = "● ".repeat(taps) + "○ ".repeat(3 - taps);
+    gift.classList.remove("wobble"); void gift.offsetWidth; gift.classList.add("wobble");
+    if (taps === 3) {
+      gift.classList.add("open");
+      confetti(gift, 80);
+      setTimeout(() => confetti(gift, 60), 350);
+      setTimeout(showSong, 1300);
+    }
+  };
+
+  function showSong() {
+    go("#s-song");
+    const f = document.createElement("iframe");
+    f.src = "https://www.youtube-nocookie.com/embed/3Yr-9hdROsU?autoplay=1&rel=0";
+    f.title = "Humood – Kun Anta";
+    f.referrerPolicy = "strict-origin-when-cross-origin";
+    f.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture";
+    f.allowFullscreen = true;
+    $("#video").replaceChildren(f);
+  }
+</script>
+</body>
+</html>
